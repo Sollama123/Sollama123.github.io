@@ -1,13 +1,13 @@
 # Sollama123.github.io
 
-The account's GitHub Pages root. It holds one small page that forwards
-`https://sollama123.github.io/` to the ClearMic site at
-<https://sollama123.github.io/ClearMic/>, which is built and deployed from the
-[ClearMic](https://github.com/Sollama123/ClearMic) repository's `site/` folder.
+The account's GitHub Pages root: **https://sollama123.github.io/** serves the
+[FocusLock AI](https://github.com/Sollama123/FocusLockAI) product website
+(`website/` in that repository).
 
-No content lives here: the page only forwards (meta refresh and `location.replace`,
-keeping the `#section` hash) and offers a plain link for anyone who does not follow it.
-`404.html` is the same page so unknown root paths land on the site too.
+No website files live here. `.github/workflows/pages.yml` checks out
+`Sollama123/FocusLockAI@main` and deploys its `website/` folder with the Pages
+Actions pipeline (same artifact as the project site at
+<https://sollama123.github.io/FocusLockAI/>). It runs on push to this repo, on a
+schedule (hourly, to pick up FocusLock AI website changes), and on manual dispatch.
 
-The same page is also at `404.html`. If the site is ever renamed, update the three URLs
-in both files (`refresh`, `canonical` and the link/`location.replace`).
+The ClearMic site remains at <https://sollama123.github.io/ClearMic/>.
