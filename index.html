@@ -1,70 +1,101 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ClearMic — real-time microphone enhancer for macOS</title>
+  <title>AutoFrame — auto-zoom screen recorder for macOS</title>
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=https://sollama123.github.io/ClearMic/">
-  <link rel="canonical" href="https://sollama123.github.io/ClearMic/">
+  <meta http-equiv="refresh" content="0; url=https://sollama123.github.io/autoframe/">
+  <link rel="canonical" href="https://sollama123.github.io/autoframe/">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F3F5F2">
-  <meta name="theme-color" content="#080D0B" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="https://sollama123.github.io/ClearMic/assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#FAF9F6">
+  <meta name="theme-color" content="#06060A" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="https://sollama123.github.io/autoframe/favicon.svg" type="image/svg+xml">
   <style>
     :root {
       color-scheme: light dark;
-      --paper: #F3F5F2; --surface: #FFFFFF; --ink: #0C1310; --muted: #56625C;
-      --line: #D9DFDA; --accent: #0C7361; --on-accent: #FFFFFF;
+      --paper: #FAF9F6; --surface: #FFFFFF; --ink: #15161D; --muted: #626678;
+      --line: rgba(18, 21, 35, 0.10); --line-strong: rgba(18, 21, 35, 0.18);
+      --accent: #5A5CF0; --grad: linear-gradient(100deg, #4F51E8 0%, #7C3AED 40%, #DB2777 84%, #EC4899 100%);
+      --glow-1: rgba(99, 102, 241, 0.16); --glow-2: rgba(192, 132, 252, 0.14);
+      --shadow: 0 2px 4px rgba(20, 22, 40, 0.04), 0 36px 90px -40px rgba(20, 22, 40, 0.35);
     }
     @media (prefers-color-scheme: dark) {
-      :root { --paper: #080D0B; --surface: #101714; --ink: #EEF4F0; --muted: #98A69F;
-              --line: #213028; --accent: #52D3AF; --on-accent: #0A2A22; }
+      :root {
+        --paper: #06060A; --surface: rgba(13, 14, 23, 0.86); --ink: #F5F5F8; --muted: #8D90A2;
+        --line: rgba(255, 255, 255, 0.085); --line-strong: rgba(255, 255, 255, 0.17);
+        --accent: #8F90FF;
+        --grad: linear-gradient(100deg, #A5B4FC 0%, #C4B5FD 36%, #F9A8D4 74%, #FBCFE8 100%);
+        --glow-1: rgba(99, 102, 241, 0.30); --glow-2: rgba(192, 132, 252, 0.22);
+        --shadow: 0 44px 110px -34px rgba(0, 0, 0, 0.85);
+      }
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-      background: var(--paper); color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.55; -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(560px 420px at 12% -8%, var(--glow-1), transparent 70%),
+        radial-gradient(480px 380px at 96% 8%, var(--glow-2), transparent 70%),
+        var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter",
+                   "Segoe UI", system-ui, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
     }
     main {
-      display: grid; gap: 18px; justify-items: start; max-width: 420px; padding: 32px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
-      box-shadow: 0 2px 4px rgba(10, 18, 15, 0.05), 0 36px 72px -36px rgba(10, 18, 15, 0.38);
+      display: grid; gap: 18px; justify-items: start; max-width: 460px; padding: 34px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     }
-    .wordmark { display: inline-flex; align-items: center; gap: 9px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
-    .wordmark svg { display: block; }
-    .wordmark rect { fill: var(--accent); }
-    .wordmark rect:first-child { opacity: 0.5; }
-    h1 { margin: 0; font-size: 1.875rem; line-height: 1.08; letter-spacing: -0.025em; }
+    .wordmark { display: inline-flex; align-items: center; gap: 9px; font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.02em; }
+    .wordmark svg { display: block; filter: drop-shadow(0 6px 12px rgba(109, 110, 247, 0.45)); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+      border: 1px solid var(--line); border-radius: 999px;
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #34D399; }
+    h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.05rem); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+    .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
     p { margin: 0; color: var(--muted); }
     a.btn {
-      display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
-      border-radius: 12px; background: var(--accent); color: var(--on-accent);
-      font-weight: 600; text-decoration: none;
-      transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+      border-radius: 999px; background: linear-gradient(135deg, #6D6EF7 0%, #8B5CF6 55%, #C084FC 100%);
+      color: #FFFFFF; font-weight: 600; text-decoration: none;
+      box-shadow: 0 12px 34px -12px rgba(109, 110, 247, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms ease;
     }
-    a.btn:active { transform: scale(0.97); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    a.btn:hover { transform: translateY(-1.5px); box-shadow: 0 18px 44px -14px rgba(109, 110, 247, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+    a.btn:active { transform: scale(0.99); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .fine { font-size: 0.8125rem; }
-    @media (prefers-reduced-motion: reduce) { a.btn { transition: none; } a.btn:active { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { a.btn { transition: none; } a.btn:hover, a.btn:active { transform: none; } }
   </style>
 </head>
 <body>
   <main>
     <span class="wordmark">
-      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-        <rect x="3" y="8" width="5" height="9" rx="2"/>
-        <rect x="12" y="3" width="5" height="14" rx="2"/>
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="af-mark" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#6D6EF7"/><stop offset="1" stop-color="#D084FC"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#af-mark)"/>
+        <path d="M10 13.5v-2.2A1.3 1.3 0 0 1 11.3 10h2.2M18.5 10h2.2A1.3 1.3 0 0 1 22 11.3v2.2M22 18.5v2.2a1.3 1.3 0 0 1-1.3 1.3h-2.2M13.5 22h-2.2A1.3 1.3 0 0 1 10 20.7v-2.2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="2.4" fill="#FFFFFF"/>
       </svg>
-      ClearMic
+      AutoFrame
     </span>
-    <h1>Your voice, without the room.</h1>
-    <p>Taking you to the ClearMic website…</p>
-    <a class="btn" href="https://sollama123.github.io/ClearMic/">Open sollama123.github.io/ClearMic/</a>
+    <span class="eyebrow"><span class="dot"></span>Free · Local · Open source · macOS 13+</span>
+    <h1>Record once. <span class="grad">It comes out looking edited.</span></h1>
+    <p>Taking you to the AutoFrame website…</p>
+    <a class="btn" href="https://sollama123.github.io/autoframe/">Open sollama123.github.io/autoframe/</a>
     <p class="fine">This address forwards to the project site. Nothing is stored or tracked here.</p>
   </main>
-  <script>location.replace('https://sollama123.github.io/ClearMic/' + location.hash);</script>
+  <script>location.replace('https://sollama123.github.io/autoframe/' + location.hash);</script>
 </body>
 </html>
